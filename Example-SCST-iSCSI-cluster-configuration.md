@@ -16,7 +16,7 @@ primitive p_iSCSILun_lun1 ocf:iss:SCSTLogicalUnit \
     op monitor interval=30s timeout=60s role=Slave \
     op monitor interval=20s timeout=60s role=Master \
     op stop timeout=180s interval=0 \
-    op demote timeout=600s interval=0 \
+    op demote timeout=180s interval=0 on-fail=fence \
     params 2: rule #uname eq node1 target_id="iqn.2016-06.com.example:scst.1" \
     params 3: rule #uname eq node2 target_id="iqn.2016-06.com.example:scst.2" \
     params 1: alua_tpg="node1 node2" lun=1 path="/dev/rbd/spin1/demo1" product_id=demo1_spin1 device_handler=vdisk_fileio additional_parameters="write_through=0 nv_cache=1 rotational=0" allowed_initiators="none iqn.1993-08.org.debian:01:23cba05babd8" \
