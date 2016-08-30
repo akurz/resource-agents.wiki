@@ -11,7 +11,7 @@ primitive p_IP_tgt1-net10 IPaddr2 \
 primitive p_IP_tgt2-net10 IPaddr2 \
     op monitor interval=10s \
     params cidr_netmask=24 iflabel=TG2 ip=10.1.2.201
-primitive p_iSCSILun_lun1 ocf:iss:SCSTLogicalUnit \
+primitive p_iSCSILun_lun1 ocf:custom:SCSTLogicalUnit \
     op start timeout=60s interval=0 \
     op monitor interval=30s timeout=60s role=Slave \
     op monitor interval=20s timeout=60s role=Master \
@@ -21,19 +21,19 @@ primitive p_iSCSILun_lun1 ocf:iss:SCSTLogicalUnit \
     params 3: rule #uname eq node2 target_id="iqn.2016-06.com.example:scst.2" \
     params 1: alua_tpg="node1 node2" lun=1 path="/dev/rbd/spin1/demo1" product_id=demo1_spin1 device_handler=vdisk_fileio additional_parameters="write_through=0 nv_cache=1 rotational=0" allowed_initiators="none iqn.1993-08.org.debian:01:23cba05babd8" \
     meta is-managed=true
-primitive p_iSCSITarget_tgt1 ocf:iss:SCSTTarget \
+primitive p_iSCSITarget_tgt1 ocf:custom:SCSTTarget \
     op start timeout=60s interval=0 \
     op monitor interval=20s timeout=60s \
     op stop timeout=180s interval=0 \
     params 3: rule #uname eq node1 id="iqn.2016-06.com.example:scst.1" iscsi_portals=10.10.10.200 \
     params 2: rule #uname eq node2 id="iqn.2016-06.com.example:scst.2" iscsi_portals=10.10.10.201 \
     params 1: additional_parameters="QueuedCommands=8 NopInInterval=10 NopInTimeout=10"
-primitive p_iscsi-scstd ocf:iss:iscsi-scstd \
+primitive p_iscsi-scstd ocf:custom:iscsi-scstd \
     params binary="/usr/local/sbin/iscsi-scstd" \
     op start timeout=60s interval=0 \
     op stop timeout=60s interval=0 \
     op monitor interval=10s timeout=20s
-primitive p_rbd_lun1 ocf:iss:rbd \
+primitive p_rbd_lun1 ocf:custom:rbd \
     op start interval=0s timeout=60s \
     op monitor interval=30s timeout=60s \
     op stop interval=0s timeout=300s \
